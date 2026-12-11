@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "667241404708",
+    "project_id": "living-way-app-d5c10",
+    "storage_bucket": "living-way-app-d5c10.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:667241404708:android:27cdf11cbd6fb73845bbb1",
+        "android_client_info": {
+          "package_name": "com.livingway.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "667241404708-a9vspkvollqd3tt6s8sjjb4063aucuc8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.livingway.app",
+            "certificate_hash": "3645248c765455075fd9fd7955e9567b64d3e7eb"
+          }
+        },
+        {
+          "client_id": "667241404708-btd2ps1q3ek4cucbjtadvp22vak1opc4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.livingway.app",
+            "certificate_hash": "bb0367db4b99c9695476a4b0bff419b04f089a9c"
+          }
+        },
+        {
+          "client_id": "667241404708-6130vsumj2sa6h9cnhr22eth0ecvk3ta.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbh8mLB9IzH23WLRBdbJRtmyApK_DtEBY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "667241404708-6130vsumj2sa6h9cnhr22eth0ecvk3ta.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
