@@ -25,6 +25,11 @@ class _WeeklyDevotionalWidgetState extends State<WeeklyDevotionalWidget> {
     final bibleController = Provider.of<BibleController>(context);
 
     final selectedItem = devotionController.getItemForDate(_selectedDate);
+    final passage = selectedItem?.passage;
+
+    if (passage != null) {
+      passage.book = bibleController.bible[passage.bookIndex ?? 0];
+    }
 
     return ListenableBuilder(
         listenable: selectedItem ?? Listenable.merge([]),
@@ -314,7 +319,7 @@ class _WeeklyDevotionalWidgetState extends State<WeeklyDevotionalWidget> {
                                             ),
                                             const SizedBox(width: 4),
                                             Text(
-                                              selectedItem.passage.label,
+                                              passage?.label ?? "",
                                               style: TextStyle(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w600,
@@ -328,23 +333,30 @@ class _WeeklyDevotionalWidgetState extends State<WeeklyDevotionalWidget> {
                                   ),
                                 ),
                                 IconButton(
-                                    onPressed: () {
-                                      bibleController.setBook =
-                                          selectedItem.passage.book;
-                                      bibleController.setChapter =
-                                          selectedItem.passage.chapter;
-                                      bibleController.setVerse =
-                                          selectedItem.passage.verse;
-                                      bibleController.setPassage =
-                                          selectedItem.passage;
+                                    onPressed: passage == null
+                                        ? null
+                                        : () {
+                                            bibleController.setBook =
+                                                passage.book;
+                                            bibleController.setChapter =
+                                                passage.chapter;
+                                            bibleController.setVerse =
+                                                passage.verse;
+                                            bibleController.setPassage =
+                                                Passage(book: passage.book)
+                                                  ..chapter = passage.chapter
+                                                  ..verse = passage.verse
+                                                  ..toVerse = passage.toVerse;
 
-                                      layoutController
-                                              .setSelectedHomePageNavigation =
-                                          HomePageNavigation.bible;
+                                            layoutController
+                                                    .setSelectedHomePageNavigation =
+                                                HomePageNavigation.bible;
 
-                                      layoutController
-                                          .scrollToVerse(selectedItem.passage);
-                                    },
+                                            Future.delayed(
+                                                const Duration(seconds: 2),
+                                                () => layoutController
+                                                    .scrollToVerse(passage));
+                                          },
                                     icon: Icon(
                                       Icons.arrow_forward_ios_rounded,
                                       size: 16,

@@ -82,15 +82,20 @@ class _LivingWayAppState extends State<LivingWayApp>
                       Provider.of<LayoutController>(context);
                   final themeController = Provider.of<ThemeController>(context);
                   final bibleController = Provider.of<BibleController>(context);
+                  final devotionController =
+                      Provider.of<DevotionController>(context);
+
+                  layoutController.init(this, bibleController).then((_) {
+                    // ignore: use_build_context_synchronously
+                    devotionController.init();
+                  });
 
                   Provider.of<ContentController>(context);
                   Provider.of<NotificationController>(context);
                   Provider.of<ActivityController>(context);
-                  Provider.of<DevotionController>(context);
                   Provider.of<TransactionController>(context);
 
                   authController.setProfileController = profileController;
-                  layoutController.setBibleController = bibleController;
                   bibleController.setLayoutController = layoutController;
 
                   return !layoutController.showSplashScreen

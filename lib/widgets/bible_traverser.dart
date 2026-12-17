@@ -21,13 +21,13 @@ class BibleTraverser extends StatelessWidget {
         selectedPassage.chapter == (selectedPassage.book.chapters.length) - 1;
 
     return AnimatedBuilder(
-        animation: layoutController.bibleTraverseWidthAnimation,
+        animation: layoutController.bibleTraverseWidthAnimation!,
         builder: (context, child) {
           return Align(
               alignment: Alignment.topCenter,
               child: SizedBox(
                   height: 56,
-                  width: layoutController.bibleTraverseWidthAnimation.value,
+                  width: layoutController.bibleTraverseWidthAnimation?.value,
                   child: CustomPaint(
                       painter: _DiamondPainter(
                           isTraversing: isTraversing,

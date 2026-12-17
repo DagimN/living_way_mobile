@@ -23,6 +23,17 @@ class _ChapterPageState extends State<ChapterPage>
   double _dragStartX = 0;
   static const double _swipeThreshold = 90;
 
+  @override
+  void initState() {
+    super.initState();
+    // Register controller once in initState rather than inside build()
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<LayoutController>().setVerseAnimationController =
+          verseHighlightController;
+    });
+  }
+
   void _navigateChapter(bool forward, LayoutController layoutController) {
     final bibleController =
         Provider.of<BibleController>(context, listen: false);
@@ -64,8 +75,6 @@ class _ChapterPageState extends State<ChapterPage>
 
     double screenHeight = MediaQuery.sizeOf(context).height;
 
-    layoutController.setVerseAnimationController = verseHighlightController;
-
     return GestureDetector(
       onHorizontalDragStart: (details) {
         setState(() {
@@ -90,6 +99,7 @@ class _ChapterPageState extends State<ChapterPage>
       child: Transform.translate(
         offset: Offset(_dragOffset, 0),
         child: AnimatedContainer(
+          key: layoutController.bibleScreenKey,
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,
           margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),

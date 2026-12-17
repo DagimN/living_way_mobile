@@ -21,6 +21,7 @@ class DevotionController extends ChangeNotifier {
   int pageIndex = 0;
   bool isFetching = false;
   bool hasReachedEnd = false;
+  bool isInitialized = false;
   SortOptions sortOption = SortOptions.latest;
   CategoryFilter categoryFilter = CategoryFilter.all;
   List<String> booksFiltered = [];
@@ -30,7 +31,13 @@ class DevotionController extends ChangeNotifier {
     return _devotionalItemsByDate[formatDateKey(date)];
   }
 
-  DevotionController() {
+  Future<void> init() async {
+    if (isInitialized) return;
+
+    await _devotionCache.init();
+    isInitialized = true;
+    notifyListeners();
+
     scrollController.addListener(() {
       if (scrollController.position.pixels >
               (scrollController.position.maxScrollExtent * .7) &&
@@ -39,11 +46,6 @@ class DevotionController extends ChangeNotifier {
       }
     });
 
-    init();
-  }
-
-  Future<void> init() async {
-    await _devotionCache.init();
     devotionalList = _devotionCache.getAll();
     mapDevotionalItems(devotionalList);
     fetchTopics();

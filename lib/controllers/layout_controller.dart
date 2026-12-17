@@ -17,15 +17,17 @@ enum HomePageNavigation {
 }
 
 class LayoutController extends ChangeNotifier {
-  late final AnimationController bibleTraverseController;
-  late final Animation<double> bibleTraverseWidthAnimation;
+  AnimationController? bibleTraverseController;
+  Animation<double>? bibleTraverseWidthAnimation;
   HomePageNavigation _selectedHomePageNavigation = HomePageNavigation.home;
   List<GlobalKey> verseKeys = [];
   int initialIntroductionPageIndex = 0;
   bool showSplashScreen = true;
   bool showVerseOfTheDayControls = true;
   bool isScrollingToVerse = false;
+  bool resourcesAreLoaded = false;
 
+  final bibleScreenKey = GlobalKey();
   final List<Map<String, String>> settingsNavigation = [
     {'name': "general", 'route': '/settings'},
     {'name': "devotionals", 'route': '/devotional-calendar'},
@@ -36,30 +38,47 @@ class LayoutController extends ChangeNotifier {
   final bibleScrollController = ScrollController();
 
   AnimationController? verseHighlightController;
-  BibleController? bibleController;
 
   LayoutController({required TickerProvider vsync}) {
-    bibleTraverseController = AnimationController(
-        vsync: vsync, duration: const Duration(milliseconds: 200), value: 0);
-    bibleTraverseWidthAnimation =
-        Tween<double>(begin: 72, end: 144).animate(bibleTraverseController);
+    Future.delayed(const Duration(seconds: 10), () {
+      VersionCheckService.checkForUpdate();
+    });
+  }
+
+  Future<void> init(
+      TickerProvider vsync, BibleController bibleController) async {
+    if (resourcesAreLoaded) return;
+
+    final start = DateTime.now();
+    await bibleController.init();
+
+    if (bibleTraverseController == null) {
+      bibleTraverseController = AnimationController(
+          vsync: vsync, duration: const Duration(milliseconds: 200), value: 0);
+      bibleTraverseWidthAnimation =
+          Tween<double>(begin: 72, end: 144).animate(bibleTraverseController!);
+    }
 
     bibleScrollController.addListener(() {
       if (verseHighlightController != null &&
           verseHighlightController?.value != 1 &&
           !isScrollingToVerse) {
         verseHighlightController?.forward();
-        bibleController?.setVerse = 0;
+        bibleController.setVerse = 0;
       }
     });
 
-    Future.delayed(const Duration(seconds: 5), () {
+    final end = DateTime.now();
+    final duration = end.difference(start);
+
+    resourcesAreLoaded = true;
+    notifyListeners();
+
+    await Future.delayed(
+        Duration(seconds: duration.inSeconds >= 5 ? 0 : 5 - duration.inSeconds),
+        () {
       showSplashScreen = false;
       notifyListeners();
-    });
-
-    Future.delayed(const Duration(seconds: 10), () {
-      VersionCheckService.checkForUpdate();
     });
   }
 
@@ -89,7 +108,7 @@ class LayoutController extends ChangeNotifier {
   void scrollToVerse(Passage passage) async {
     generateVerseKeys(passage);
 
-    await Future.delayed(const Duration(milliseconds: 2000));
+    await Future.delayed(const Duration(milliseconds: 300));
 
     final context = verseKeys[passage.verse].currentContext;
 
@@ -114,15 +133,17 @@ class LayoutController extends ChangeNotifier {
     notifyListeners();
   }
 
-  set setBibleController(BibleController value) {
-    bibleController = value;
+  bool isBibleScreenInViewport() {
+    final context = bibleScreenKey.currentContext;
+
+    return context != null;
   }
 
   set setSelectedHomePageNavigation(HomePageNavigation value) {
     if (value == HomePageNavigation.bible) {
-      bibleTraverseController.forward();
+      bibleTraverseController?.forward();
     } else {
-      bibleTraverseController.reverse();
+      bibleTraverseController?.reverse();
     }
 
     _selectedHomePageNavigation = value;
@@ -148,7 +169,7 @@ class LayoutController extends ChangeNotifier {
 
   @override
   void dispose() {
-    bibleTraverseController.dispose();
+    bibleTraverseController?.dispose();
     super.dispose();
   }
 }

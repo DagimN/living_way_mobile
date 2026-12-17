@@ -37,14 +37,14 @@ class BibleController extends ChangeNotifier {
 
   LayoutController? layoutController;
 
-  BibleController() {
-    loadTranslation(translations.first,
+  List<Book> get bible => _bible;
+
+  Future<void> init() async {
+    await loadTranslation(translations.first,
         isDefault: translations.first.isDefault);
 
-    _initPersistence();
+    await _initPersistence();
   }
-
-  List<Book> get bible => _bible;
 
   Future<void> _initPersistence() async {
     final data = await CacheService.instance

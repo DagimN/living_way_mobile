@@ -36,10 +36,15 @@ class DevotionalDetailBottomSheet extends StatelessWidget {
     final layoutController = Provider.of<LayoutController>(context);
     final bibleController = Provider.of<BibleController>(context);
     final screenWidth = MediaQuery.sizeOf(context).width;
+    final passage = item?.passage;
 
     final formattedDate = DateFormat('EEEE, MMMM d, yyyy').format(date);
     final bool isCompleted =
         item != null ? item!.isDevotionItemCompleted : false;
+
+    if (passage != null) {
+      passage.book = bibleController.bible[passage.bookIndex ?? 0];
+    }
 
     return Container(
       decoration: BoxDecoration(
@@ -255,7 +260,7 @@ class DevotionalDetailBottomSheet extends StatelessWidget {
                                 size: 14, color: theme.primaryColor),
                             const SizedBox(width: 4),
                             Text(
-                              item!.passage.label,
+                              passage?.label ?? "",
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
@@ -354,28 +359,28 @@ class DevotionalDetailBottomSheet extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton.icon(
-                    onPressed: () {
-                      // Navigate to Bible screen to exact verse
-                      bibleController.setBook = item!.passage.book;
-                      bibleController.setChapter = item!.passage.chapter;
-                      bibleController.setVerse = item!.passage.verse;
-                      bibleController.setPassage = item!.passage;
-                      layoutController.setSelectedHomePageNavigation =
-                          HomePageNavigation.bible;
+                    onPressed: passage == null
+                        ? null
+                        : () async {
+                            // Navigate to Bible screen to exact verse
+                            bibleController.setBook = passage.book;
+                            bibleController.setChapter = passage.chapter;
+                            bibleController.setVerse = passage.verse;
+                            bibleController.setPassage =
+                                Passage(book: passage.book)
+                                  ..chapter = passage.chapter
+                                  ..verse = passage.verse
+                                  ..toVerse = passage.toVerse;
+                            layoutController.setSelectedHomePageNavigation =
+                                HomePageNavigation.bible;
 
-                      Future.delayed(const Duration(seconds: 2),
-                          () => layoutController.scrollToVerse(item!.passage));
+                            Navigator.of(context).popUntil((route) {
+                              return route.isFirst;
+                            });
 
-                      if (ModalRoute.of(context)?.settings.name != '/home') {
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          '/home',
-                          (route) => false,
-                        );
-                      } else {
-                        Navigator.pop(context);
-                      }
-                    },
+                            Future.delayed(const Duration(seconds: 2),
+                                () => layoutController.scrollToVerse(passage));
+                          },
                     icon: const Icon(Icons.auto_stories_rounded,
                         color: Colors.white),
                     label: Text(
