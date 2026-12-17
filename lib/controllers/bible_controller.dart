@@ -162,9 +162,8 @@ class BibleController extends ChangeNotifier {
         .toList();
 
     passage.book = bible[passage.book.index];
-    verseOfTheDay.book = bible[verseOfTheDay.book.index];
     passage.translation = translation;
-    verseOfTheDay.translation;
+    setVerseOfTheDay();
     notifyListeners();
 
     layoutController?.generateVerseKeys(passage);
@@ -178,35 +177,17 @@ class BibleController extends ChangeNotifier {
         .toList();
   }
 
-  void scheduleVersesOfTheDay() async {
+  void setVerseOfTheDay() async {
     dailyVerses.shuffle();
 
-    for (int i = 0; i < 7; i++) {
-      final notificationId = NotificationCodes.verseOfTheDay.extendedCode(i);
-      await NotificationService.cancelNotification(notificationId);
+    final dailyVerse = dailyVerses[DateTime.now().day % dailyVerses.length];
+    final passage = Passage(book: bible[dailyVerse.$1])
+      ..chapter = dailyVerse.$2
+      ..verse = dailyVerse.$3
+      ..toVerse = dailyVerse.$4;
+    passage.translation = translation;
 
-      final currentDate = DateTime.now();
-      final scheduledDate = DateTime(
-          currentDate.year, currentDate.month, currentDate.day + i, 8, 0);
-      final dailyVerse = dailyVerses[scheduledDate.day % dailyVerses.length];
-      final passage = Passage(book: bible[dailyVerse.$1])
-        ..chapter = dailyVerse.$2
-        ..verse = dailyVerse.$3
-        ..toVerse = dailyVerse.$4;
-      passage.translation = translation;
-
-      if (i == 0) {
-        verseOfTheDay = passage;
-      }
-
-      await NotificationService.scheduleNotification(
-          id: notificationId,
-          title: 'Verse of the Day',
-          body: '${passage.text} ${passage.labelWithTranslation}',
-          scheduledDate: scheduledDate,
-          payload: jsonEncode(
-              {"key": "verseOfTheDay", "value": passage.toString()}));
-    }
+    verseOfTheDay = passage;
   }
 
   static Stream<BibleSearchResult> search(String query) async* {
