@@ -252,6 +252,8 @@ class BibleController extends ChangeNotifier {
 
   set setBook(Book value) {
     passage.book = (value.chapters.isNotEmpty) ? value : bible[value.index];
+    passage.chapter = 0;
+    passage.verse = 0;
     notifyListeners();
 
     layoutController?.generateVerseKeys(passage);
