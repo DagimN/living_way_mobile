@@ -72,13 +72,7 @@ class NotificationService {
     }
 
     if (isForeground) {
-      final notificationSettings = await messaging.requestPermission(
-          alert: true, badge: true, sound: true);
-
-      if (notificationSettings.authorizationStatus ==
-          AuthorizationStatus.authorized) {
-        await messaging.subscribeToTopic('general');
-      }
+      await messaging.requestPermission(alert: true, badge: true, sound: true);
     }
 
     final NotificationAppLaunchDetails? notificationAppLaunchDetails =
@@ -382,14 +376,20 @@ class NotificationService {
   static Future<void> handleIncomingNotification(RemoteMessage message) async {
     if (message.data.isEmpty) return;
 
+    final willReceiveNotification = await CacheService.instance
+        .readData<bool>('willReceiveNotification', defaultValue: false);
+    if (!willReceiveNotification) return;
+
     int? notificationId;
 
-    final notificationType = message.data['type'] ?? "general";
+    String notificationType = message.data['type'] ?? "general";
 
     String title = message.data['title'] ?? "";
     String body = message.data['body'] ?? "";
     String imageUrl = (message.data['image'] as String?) ?? "";
     String payload = message.data['payload'] ?? "";
+
+    notificationType = jsonDecode(payload)['type'] ?? notificationType;
 
     switch (notificationType) {
       case "general":
@@ -455,6 +455,20 @@ class NotificationService {
           payload: payload,
           imageUrl: imageUrl.isEmpty ? null : imageUrl,
         );
+        break;
+      case "prayer":
+        final willRemindPrayer = await CacheService.instance
+            .readData<bool>('willRemindPrayer', defaultValue: false);
+
+        if (willRemindPrayer) {
+          await showNotification(
+            id: NotificationCodes.prayer.value,
+            title: title,
+            body: body,
+            payload: payload,
+            imageUrl: imageUrl.isEmpty ? null : imageUrl,
+          );
+        }
         break;
     }
 

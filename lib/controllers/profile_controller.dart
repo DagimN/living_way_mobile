@@ -1,5 +1,6 @@
 import "dart:convert";
 import "package:dio/dio.dart";
+import "package:firebase_messaging/firebase_messaging.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:functional_status_codes/functional_status_codes.dart";
@@ -34,6 +35,12 @@ class ProfileController extends ChangeNotifier {
         .readData<bool>('willReceiveNotification', defaultValue: true);
     willRemindPrayer = await CacheService.instance
         .readData<bool>('willRemindPrayer', defaultValue: false);
+
+    if (willReceiveNotification) {
+      await FirebaseMessaging.instance.subscribeToTopic('general');
+    } else {
+      await FirebaseMessaging.instance.unsubscribeFromTopic('general');
+    }
 
     notifyListeners();
   }

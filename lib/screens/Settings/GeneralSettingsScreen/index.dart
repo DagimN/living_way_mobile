@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:living_way/controllers/controllers.dart';
 import 'package:living_way/core/core.dart';
@@ -14,7 +15,6 @@ class GeneralSettingsScreen extends StatelessWidget {
     final localizationController = Provider.of<LocalizationController>(context);
     final layoutController = Provider.of<LayoutController>(context);
     final profileController = Provider.of<ProfileController>(context);
-    final activityController = Provider.of<ActivityController>(context);
     final willRemindPrayer = profileController.willRemindPrayer;
 
     double screenHeight = MediaQuery.of(context).size.height;
@@ -205,13 +205,11 @@ class GeneralSettingsScreen extends StatelessWidget {
                                           'enabled': isActive.toString()
                                         });
                                     if (isActive) {
-                                      activityController
-                                          .scheduleActivityNotifications();
-                                      NotificationService.periodicNotification(
-                                          id: NotificationCodes.prayer.value,
-                                          title: Tr.t('prayerTime'),
-                                          body: Tr.t('prayerReminder'));
+                                      await FirebaseMessaging.instance
+                                          .subscribeToTopic('general');
                                     } else {
+                                      await FirebaseMessaging.instance
+                                          .unsubscribeFromTopic('general');
                                       NotificationService
                                           .cancelAllNotifications();
                                     }
