@@ -11,43 +11,43 @@ class StaffTab extends StatelessWidget {
     Staff(
         name: 'Admas Getachew',
         position: 'pastor',
-        image: "https://livingwaytest.netlify.app/image/Elders/Admas.webp"),
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_AaXAPF93l.png"),
     Staff(
         name: 'Keneaa Zekarias',
         position: 'pastor',
-        image: "https://livingwaytest.netlify.app/image/Elders/Keneaa.webp"),
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_Z-f9eAdKP.png"),
     Staff(
         name: 'Henock Bekele',
         position: 'pastor',
-        image: "https://livingwaytest.netlify.app/image/Elders/Henock.webp"),
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_L4EvbIpLA.png"),
     Staff(
       name: 'Misikir Genene',
-      image: "https://livingwaytest.netlify.app/image/Elders/Misikir.webp",
+      image: "https://ik.imagekit.io/bcpeiraff/images/image_lsVgRTivk.png",
       position: 'churchElder',
     ),
     Staff(
         name: 'Burakie Sahle',
-        image: "https://livingwaytest.netlify.app/image/Elders/Burakie.webp",
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_VRUSYk3gCd.png",
         position: 'churchElder'),
     Staff(
         name: 'Esisha Mengistu',
-        image: "https://livingwaytest.netlify.app/image/Elders/Esisha.webp",
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_yeEJGAoxx.png",
         position: 'churchElder'),
     Staff(
         name: 'Fasil Negash',
-        image: "https://livingwaytest.netlify.app/image/Elders/Fasil.webp",
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_RlpTkftsw.png",
         position: 'churchElder'),
     Staff(
         name: 'Yared Donis',
-        image: "https://livingwaytest.netlify.app/image/Elders/Yared.webp",
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_OYpv2Eg0S.png",
         position: 'churchElder'),
     Staff(
         name: 'Minase Eliyas',
-        image: "https://livingwaytest.netlify.app/image/Elders/Minase.webp",
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_7fbtdjjTv.png",
         position: 'churchElder'),
     Staff(
         name: 'Dagim Daniel',
-        image: "https://livingwaytest.netlify.app/image/Elders/Dagim.webp",
+        image: "https://ik.imagekit.io/bcpeiraff/images/image_SUnzc8TZy.png",
         position: 'churchElder'),
   ];
 
