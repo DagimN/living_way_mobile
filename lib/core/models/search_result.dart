@@ -24,7 +24,7 @@ class BibleSearchResult extends SearchResult {
       : super(
           type: SearchResultType.bible,
           id: '${passage.book.name}-${passage.chapter}-${passage.verse}',
-          title: '${passage.book.name} ${passage.chapter}:${passage.verse}',
+          title: passage.label,
           subtitle: passage.text,
         );
 }
