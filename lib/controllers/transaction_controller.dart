@@ -75,12 +75,12 @@ class TransactionController extends ChangeNotifier {
 
     final canLaunchApp = appUri != null ? await canLaunchUrl(appUri) : false;
 
-    if (!canLaunchApp) return false;
+    if (canLaunchApp) {
+      final appLaunched =
+          await launchUrl(appUri, mode: LaunchMode.externalApplication);
 
-    final appLaunched =
-        await launchUrl(appUri, mode: LaunchMode.externalApplication);
-
-    if (appLaunched) return true;
+      if (appLaunched) return true;
+    }
 
     final storeUrl = Uri.tryParse(
         (Platform.isAndroid ? scheme.playStore : scheme.appStore) ?? "");

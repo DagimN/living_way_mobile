@@ -82,6 +82,12 @@ class GiveScreen extends StatelessWidget {
                                         icon: const Icon(Icons.open_in_new,
                                             size: 16),
                                         onPressed: () async {
+                                          NotificationService.showNotification(
+                                              id: NotificationCodes
+                                                  .general.value,
+                                              title:
+                                                  "${bank.name}'s account number",
+                                              body: bank.account);
                                           await Clipboard.setData(ClipboardData(
                                               text: bank.account));
                                           final isLaunched =
