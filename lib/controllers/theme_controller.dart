@@ -3,7 +3,7 @@ import 'package:living_way/core/core.dart';
 
 class ThemeController extends ChangeNotifier with WidgetsBindingObserver {
   double textSize = 0.3;
-  ThemeMode themeMode = ThemeMode.light;
+  ThemeMode themeMode = ThemeMode.system;
   Fonts selectedFont = Fonts.RobotoSlab;
 
   ThemeController() {
@@ -15,7 +15,7 @@ class ThemeController extends ChangeNotifier with WidgetsBindingObserver {
     textSize = await CacheService.instance
         .readData<double>('textSize', defaultValue: 0.3);
     final storedThemeMode = await CacheService.instance
-        .readData<int>('themeMode', defaultValue: -1);
+        .readData<int>('themeMode', defaultValue: ThemeMode.system.index);
     if (storedThemeMode >= 0 && storedThemeMode < ThemeMode.values.length) {
       themeMode = ThemeMode.values[storedThemeMode];
     } else {
