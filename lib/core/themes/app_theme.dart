@@ -91,7 +91,7 @@ class AppTheme {
 
   Color get primaryButtonColor {
     return brightness == Brightness.light
-        ? light.primaryButtonColor
+        ? const Color(0xFFE5AB37)
         : dark.primaryButtonColor;
   }
 
